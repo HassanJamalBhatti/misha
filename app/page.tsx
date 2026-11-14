@@ -647,13 +647,13 @@ export default function WeddingInvitation() {
               <p className="mt-4 max-w-full break-words font-serif text-xl italic leading-relaxed text-[#ffe0e6] sm:mt-5 sm:text-3xl">{couple.date}</p>
               <p lang="ur" dir="rtl" className="mt-2 font-urdu text-lg leading-relaxed text-[#ffe0e6] sm:text-xl">{couple.dateUrdu}</p>
 
-              <button
+              {/* <button
                 type="button"
                 onClick={next}
                 className="mt-7 inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-full border border-white/65 bg-white/10 px-4 py-3 text-[9px] font-semibold uppercase tracking-[0.08em] backdrop-blur transition-colors hover:bg-white hover:text-[#744455] sm:mt-9 sm:px-9 sm:py-4 sm:text-xs sm:tracking-[0.15em]"
               >
                 <Bi en="Explore the celebrations →" ur="تقریبات کی تفصیل دیکھیں ←" />
-              </button>
+              </button> */}
             </div>
           </Slide>
 
@@ -965,7 +965,7 @@ export default function WeddingInvitation() {
             <div className="relative z-10 mx-auto flex w-full max-w-3xl min-w-0 flex-col items-center text-center text-white">
               <p className="wedding-script max-w-full break-words text-3xl leading-relaxed text-[#f2c4cf] sm:text-5xl md:text-6xl">And So, Forever Begins</p>
               <p lang="ur" dir="rtl" className="mt-3 max-w-full font-urdu text-xl leading-relaxed text-[#f2c4cf] sm:mt-4 sm:text-2xl">اور یوں ہمیشہ کے سفر کا آغاز ہوتا ہے</p>
-              <div className="mx-auto mt-5 text-xl text-[#f2c4cf] sm:mt-6 sm:text-2xl">❀</div>
+              {/* <div className="mx-auto mt-5 text-xl text-[#f2c4cf] sm:mt-6 sm:text-2xl">❀</div> */}
 
               <p className="mt-5 max-w-full text-[9px] font-semibold uppercase leading-5 tracking-[0.16em] text-[#f2c4cf] sm:text-xs sm:tracking-[0.3em]">One Love. One Promise.</p>
               <p lang="ur" dir="rtl" className="mt-3 font-urdu text-base leading-8 text-[#f2c4cf] sm:text-lg">ایک محبت، ایک وعدہ</p>
@@ -995,9 +995,9 @@ export default function WeddingInvitation() {
               </button>
 
               <div className="mx-auto mt-10 h-px w-16 bg-[#f2c4cf]/40 sm:mt-12" />
-              <p className="mt-5 max-w-full px-2 text-[8px] uppercase leading-5 tracking-[0.12em] text-white/55 sm:mt-6 sm:text-[9px] sm:tracking-[0.2em]">
+              {/* <p className="mt-5 max-w-full px-2 text-[8px] uppercase leading-5 tracking-[0.12em] text-white/55 sm:mt-6 sm:text-[9px] sm:tracking-[0.2em]">
                 Made with love for our special day · 2026
-              </p>
+              </p> */}
             </div>
           </Slide>
         </div>
