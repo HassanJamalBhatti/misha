@@ -20,9 +20,12 @@ const couple = {
 };
 
 // EDIT THIS ARRAY TO MANAGE PRIVATE FAMILY INVITATIONS.
+// guestLimit  = number of guests allowed for Mehndi and Nikah & Baraat
+// walimaLimit = number of guests allowed for Walima
+//               (set to 0 if this family is NOT invited to Walima — the Walima card and venue will be hidden for them)
 const families = [
-  { id: "family-001", familyName: "Example Family", guestLimit: 2, members: ["Guest One", "Guest Two"] },
-  { id: "family-002", familyName: "Another Family", guestLimit: 4, members: ["Guest Three", "Guest Four", "Guest Five"] },
+  { id: "family-001", familyName: "Nasir Sahib", guestLimit: 2, walimaLimit: 2, members: ["Misha", "Muskan","Yasmeen","Taimoor","Nasir"] },
+  { id: "family-002", familyName: "Jamal Sahib", guestLimit: 4, walimaLimit: 0, members: ["Hassan", "Zain", "Maria","Fatima","Jamal"] },
 ];
 
 const whatsappNumber = "923070286115"; // international format, no '+' or spaces
@@ -316,6 +319,15 @@ export default function WeddingInvitation() {
   const musicRef = useRef<HTMLAudioElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
+  // Walima is only shown to families with a walimaLimit above 0.
+  const walimaInvited = (verifiedFamily?.walimaLimit ?? 0) > 0;
+  const visibleEvents = events.filter((e) => e.title !== "Walima" || walimaInvited);
+  const visibleVenueCards = venueCards.filter((v) => v.eventTitle !== "Walima" || walimaInvited);
+  const limitFor = (title: string) =>
+    title === "Walima" ? verifiedFamily?.walimaLimit ?? 0 : verifiedFamily?.guestLimit ?? 0;
+  const gridCols = (n: number) =>
+    n >= 3 ? "max-w-6xl md:grid-cols-2 lg:grid-cols-3" : "max-w-4xl md:grid-cols-2";
+
   const total = slideTitles.length;
   const goTo = useCallback((i: number) => setCurrent(Math.min(total - 1, Math.max(0, i))), [total]);
   const next = useCallback(() => setCurrent((c) => Math.min(total - 1, c + 1)), [total]);
@@ -503,10 +515,14 @@ export default function WeddingInvitation() {
               Welcome, {enteredName} · {verifiedFamily.familyName} Family
             </p>
             <p className="text-[10px] text-[#987f87] sm:text-xs">
-              Reserved for up to {verifiedFamily.guestLimit} {verifiedFamily.guestLimit === 1 ? "guest" : "guests"}
+              Mehndi &amp; Nikah: up to {verifiedFamily.guestLimit} {verifiedFamily.guestLimit === 1 ? "guest" : "guests"}
+              {walimaInvited && (
+                <> · Walima: up to {verifiedFamily.walimaLimit} {verifiedFamily.walimaLimit === 1 ? "guest" : "guests"}</>
+              )}
             </p>
             <p lang="ur" dir="rtl" className="font-urdu text-[11px] leading-5 sm:text-xs">
-              آپ کے خاندان کے لیے {verifiedFamily.guestLimit} مہمانوں کی دعوت مختص ہے۔
+              مہندی اور نکاح: {verifiedFamily.guestLimit} مہمان
+              {walimaInvited && <> · ولیمہ: {verifiedFamily.walimaLimit} مہمان</>}
             </p>
           </div>
 
@@ -710,12 +726,20 @@ export default function WeddingInvitation() {
               eyebrowUrdu="تقریبات میں شرکت فرمائیں"
               title="Our Wedding Events"
               titleUrdu="ہماری شادی کی تقریبات"
-              description="Three special celebrations, each with its own magic. Save your favorite moments to your calendar."
-              descriptionUrdu="تین خوبصورت تقریبات، ہر تقریب اپنی جگہ خاص۔ تاریخیں اپنے کیلنڈر میں محفوظ کر لیں۔"
+              description={
+                visibleEvents.length >= 3
+                  ? "Three special celebrations, each with its own magic. Save your favorite moments to your calendar."
+                  : "Two special celebrations, each with its own magic. Save your favorite moments to your calendar."
+              }
+              descriptionUrdu={
+                visibleEvents.length >= 3
+                  ? "تین خوبصورت تقریبات، ہر تقریب اپنی جگہ خاص۔ تاریخیں اپنے کیلنڈر میں محفوظ کر لیں۔"
+                  : "دو خوبصورت تقریبات، ہر تقریب اپنی جگہ خاص۔ تاریخیں اپنے کیلنڈر میں محفوظ کر لیں۔"
+              }
             />
 
-            <div className="mx-auto grid w-full max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {events.map((event) => (
+            <div className={`mx-auto grid w-full gap-6 ${gridCols(visibleEvents.length)}`}>
+              {visibleEvents.map((event) => (
                 <article
                   key={event.title}
                   className="group flex min-w-0 flex-col overflow-hidden rounded-t-[7rem] rounded-b-3xl border border-[#efd9de] bg-white shadow-[0_12px_40px_rgba(113,63,79,.08)]"
@@ -762,6 +786,15 @@ export default function WeddingInvitation() {
                       <div className="flex min-w-0 items-start gap-3">
                         <span className="shrink-0 text-lg text-[#b46c82]">✧</span>
                         <div className="min-w-0"><Bi en={event.dress} ur={event.dressUrdu} /></div>
+                      </div>
+                      <div className="flex min-w-0 items-start gap-3">
+                        <span className="shrink-0 text-lg text-[#b46c82]">❖</span>
+                        <div className="min-w-0">
+                          <Bi
+                            en={`Up to ${limitFor(event.title)} ${limitFor(event.title) === 1 ? "guest" : "guests"}`}
+                            ur={`زیادہ سے زیادہ ${limitFor(event.title)} مہمان`}
+                          />
+                        </div>
                       </div>
                     </div>
 
@@ -856,8 +889,8 @@ export default function WeddingInvitation() {
               descriptionUrdu="ہر تقریب کا مقام آسانی سے معلوم کریں۔ راستہ دیکھنے کے لیے نقشہ کھولیں۔"
             />
 
-            <div className="mx-auto grid w-full max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {venueCards.map((venue) => {
+            <div className={`mx-auto grid w-full gap-6 ${gridCols(visibleVenueCards.length)}`}>
+              {visibleVenueCards.map((venue) => {
                 const event = events.find((item) => item.title === venue.eventTitle);
                 return (
                   <article
@@ -896,6 +929,12 @@ export default function WeddingInvitation() {
                           <p lang="ur" dir="rtl" className="mt-2 font-urdu text-sm text-[#b46c82]">تقریب کی تفصیل</p>
                           <div className="mt-3 text-sm text-[#725761]"><Bi en={event.time} ur={event.timeUrdu} /></div>
                           <div className="mt-3 text-sm text-[#725761]"><Bi en={event.dress} ur={event.dressUrdu} /></div>
+                          <div className="mt-3 text-sm text-[#725761]">
+                            <Bi
+                              en={`Up to ${limitFor(event.title)} ${limitFor(event.title) === 1 ? "guest" : "guests"}`}
+                              ur={`زیادہ سے زیادہ ${limitFor(event.title)} مہمان`}
+                            />
+                          </div>
                         </div>
                       )}
 
