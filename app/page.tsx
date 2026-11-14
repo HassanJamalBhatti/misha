@@ -24,8 +24,8 @@ const couple = {
 // walimaLimit = number of guests allowed for Walima
 //               (set to 0 if this family is NOT invited to Walima — the Walima card and venue will be hidden for them)
 const families = [
-  { id: "family-001", familyName: "Nasir Sahib", guestLimit: 2, walimaLimit: 2, members: ["Misha", "Muskan","Yasmeen","Taimoor","Nasir"] },
-  { id: "family-002", familyName: "Jamal Sahib", guestLimit: 4, walimaLimit: 0, members: ["Hassan", "Zain", "Maria","Fatima","Jamal"] },
+  { id: "family-001", familyName: "Nasir Sahib's", guestLimit: 2, walimaLimit: 2, members: ["Misha", "Muskan","Yasmeen","Taimoor","Nasir"] },
+  { id: "family-002", familyName: "Jamal Sahib's", guestLimit: "with family", walimaLimit: 0, members: ["Hassan", "Zain", "Maria","Fatima","Jamal"] },
 ];
 
 const whatsappNumber = "923070286115"; // international format, no '+' or spaces
@@ -455,7 +455,7 @@ export default function WeddingInvitation() {
             <p className="mt-5 text-sm leading-7 text-[#856e76]">Please enter your name exactly as it appears on the family invitation to continue.</p>
             <p lang="ur" dir="rtl" className="mt-2 font-urdu text-sm leading-8 text-[#856e76]">دعوت نامہ کھولنے کے لیے اپنا نام درج کریں۔</p>
             <form onSubmit={verifyGuestName} className="mt-7 text-left">
-              <label htmlFor="invite-guest-name" className="mb-2 block text-sm font-semibold text-[#8f6574]">Your Full Name / آپ کا پورا نام</label>
+              <label htmlFor="invite-guest-name" className="mb-2 block text-sm font-semibold text-[#8f6574]">Your Name / آپ کا نام</label>
               <input
                 id="invite-guest-name"
                 value={enteredName}
