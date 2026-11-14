@@ -995,9 +995,9 @@ export default function WeddingInvitation() {
               </button>
 
               <div className="mx-auto mt-10 h-px w-16 bg-[#f2c4cf]/40 sm:mt-12" />
-              {/* <p className="mt-5 max-w-full px-2 text-[8px] uppercase leading-5 tracking-[0.12em] text-white/55 sm:mt-6 sm:text-[9px] sm:tracking-[0.2em]">
-                Made with love for our special day · 2026
-              </p> */}
+              <p className="mt-5 max-w-full px-2 text-[8px] uppercase leading-5 tracking-[0.12em] text-white/55 sm:mt-6 sm:text-[9px] sm:tracking-[0.2em]">
+                Made with love for our special day · 2027
+              </p>
             </div>
           </Slide>
         </div>
