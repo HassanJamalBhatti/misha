@@ -25,7 +25,7 @@ const couple = {
 //               (set to 0 if this family is NOT invited to Walima — the Walima card and venue will be hidden for them)
 const families = [
   { id: "family-001", familyName: "Nasir Sahib's", guestLimit: 2, walimaLimit: 2, members: ["Misha", "Muskan","Yasmeen","Taimoor","Nasir"] },
-  { id: "family-002", familyName: "Jamal Sahib's", guestLimit: "with family", walimaLimit: 0, members: ["Hassan", "Zain", "Maria","Fatima","Jamal"] },
+  { id: "family-002", familyName: "Jamal Sahib's", guestLimit: "With Family",guestLimiturdu: "خاندان کے ساتھ",walimaLimiturdu: "خاندان کے ساتھ", walimaLimit: 0, members: ["Hassan", "Zain", "Maria","Fatima","Jamal"] },
 ];
 
 const whatsappNumber = "923070286115"; // international format, no '+' or spaces
@@ -514,15 +514,32 @@ export default function WeddingInvitation() {
             <p className="truncate font-serif text-sm sm:text-base">
               Welcome, {enteredName} · {verifiedFamily.familyName} Family
             </p>
-            <p className="text-[10px] text-[#987f87] sm:text-xs">
-              Mehndi &amp; Nikah: up to {verifiedFamily.guestLimit} {verifiedFamily.guestLimit === 1 ? "guest" : "guests"}
-              {walimaInvited && (
+            <p className="text-[10px] text-[#987f87] sm:text-xs">Mehndi &amp; Barat:{" "}
+            
+            {verifiedFamily.guestLimit === "With Family"
+              ? "With Family"
+              : `up to ${verifiedFamily.guestLimit} ${
+                  verifiedFamily.guestLimit === 1 ? "guest" : "guests"
+                }`}
+            {walimaInvited && (
                 <> · Walima: up to {verifiedFamily.walimaLimit} {verifiedFamily.walimaLimit === 1 ? "guest" : "guests"}</>
               )}
             </p>
             <p lang="ur" dir="rtl" className="font-urdu text-[11px] leading-5 sm:text-xs">
-              مہندی اور نکاح: {verifiedFamily.guestLimit} مہمان
-              {walimaInvited && <> · ولیمہ: {verifiedFamily.walimaLimit} مہمان</>}
+              مہندی اور بارات: {verifiedFamily.guestLimiturdu}
+              {verifiedFamily.guestLimiturdu === "خاندان کے ساتھ"
+                ? ""
+                : ` ${verifiedFamily.guestLimit} مہمان`}
+
+              {walimaInvited && (
+                <>
+                  {" · "}
+                  ولیمہ: {verifiedFamily.walimaLimiturdu}
+                  {verifiedFamily.walimaLimiturdu === "خاندان کے ساتھ"
+                    ? ""
+                    : ` ${verifiedFamily.walimaLimit} مہمان`}
+                </>
+              )}
             </p>
           </div>
 
