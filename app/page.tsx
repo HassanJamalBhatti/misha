@@ -104,7 +104,7 @@ const families: Family[] = [
 
 
 
-const whatsappNumber = "923070286115";
+const whatsappNumber = "923340470768";
 
 
 
@@ -1368,8 +1368,9 @@ export default function WeddingInvitation() {
 
           {/* WELCOME BAR */}
 
+          
           {!welcomeDismissed && (
-            <div className="fixed inset-0 z-[100] flex min-h-dvh items-center justify-center overflow-y-auto bg-[#f8e9ed] px-3 py-4 sm:px-6 sm:py-8">
+            <div className="fixed inset-0 z-[100] flex h-[100dvh] w-full items-center justify-center overflow-hidden bg-[#f8e9ed] px-3 py-3 sm:px-6 sm:py-6">
 
               {/* Background Image */}
               <div
@@ -1383,69 +1384,69 @@ export default function WeddingInvitation() {
               <div className="absolute inset-0 bg-gradient-to-b from-[#f8e9ed]/85 via-[#f8e9ed]/75 to-[#e8c5d0]/90" />
 
               {/* Decorative Background */}
-              <div className="absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[#e9c5d0]/40 blur-3xl sm:h-80 sm:w-80" />
-              <div className="absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-[#d9aeba]/40 blur-3xl sm:h-80 sm:w-80" />
+              <div className="absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[#e9c5d0]/40 blur-3xl" />
+              <div className="absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-[#d9aeba]/40 blur-3xl" />
 
               {/* Main Content */}
-              <div className="relative z-10 mx-auto flex w-full max-w-lg flex-col items-center text-center">
+              <div className="relative z-10 flex max-h-full w-full max-w-lg flex-col items-center justify-center">
 
                 {/* Invitation Card */}
-                <div className="w-full rounded-[28px] border border-white/70 bg-white/65 px-4 py-7 shadow-[0_15px_60px_rgba(116,64,82,0.15)] backdrop-blur-md sm:rounded-[36px] sm:px-10 sm:py-10">
+                <div className="w-full overflow-hidden rounded-[24px] border border-white/70 bg-white/65 px-4 py-4 shadow-[0_15px_60px_rgba(116,64,82,0.15)] backdrop-blur-md sm:rounded-[36px] sm:px-10 sm:py-8">
 
-                  <p className="mb-4 font-serif text-[10px] uppercase tracking-[0.35em] text-[#98707e] sm:text-sm sm:tracking-[0.4em]">
+                  <p className="mb-2 font-serif text-[9px] uppercase tracking-[0.3em] text-[#98707e] sm:mb-4 sm:text-sm sm:tracking-[0.4em]">
                     Wedding Invitation
                   </p>
 
-                  <div className="mx-auto mb-5 h-px w-16 bg-[#b88a98] sm:w-20" />
+                  <div className="mx-auto mb-2 h-px w-14 bg-[#b88a98] sm:mb-5 sm:w-20" />
 
-                  <h1 className="font-serif text-4xl font-medium tracking-wide text-[#744052] sm:text-6xl">
+                  <h1 className="font-serif text-3xl font-medium tracking-wide text-[#744052] sm:text-6xl">
                     Welcome
                   </h1>
 
-                  <p className="mt-3 break-words font-serif text-lg text-[#98707f] sm:mt-4 sm:text-2xl">
+                  <p className="mt-1 break-words font-serif text-base text-[#98707f] sm:mt-4 sm:text-2xl">
                     {enteredName}
                   </p>
 
-                  <h2 className="mt-2 break-words font-serif text-xl font-semibold text-[#744052] sm:text-3xl">
+                  <h2 className="mt-1 break-words font-serif text-lg font-semibold text-[#744052] sm:mt-2 sm:text-3xl">
                     {verifiedFamily.familyName} Family
                   </h2>
 
-                  <div className="mx-auto my-6 h-px w-28 bg-[#cba5b0] sm:my-8 sm:w-32" />
+                  <div className="mx-auto my-3 h-px w-24 bg-[#cba5b0] sm:my-7 sm:w-32" />
 
                   {/* Guest Information */}
-                  <div className="w-full rounded-2xl border border-[#d9b8c1]/80 bg-white/70 px-4 py-5 sm:px-6 sm:py-7">
+                  <div className="w-full rounded-xl border border-[#d9b8c1]/80 bg-white/70 px-3 py-3 sm:rounded-2xl sm:px-6 sm:py-6">
 
-                    <p className="mb-5 font-serif text-base text-[#744052] sm:text-lg">
+                    <p className="mb-2 font-serif text-sm text-[#744052] sm:mb-5 sm:text-lg">
                       Your Invitation Details
                     </p>
 
-                    <p className="text-xs text-[#98707f] sm:text-sm">
+                    <p className="text-[10px] text-[#98707f] sm:text-sm">
                       Mehndi & Baraat
                     </p>
 
-                    <p className="mt-1 break-words font-serif text-xl font-semibold text-[#744052] sm:text-2xl">
+                    <p className="mt-1 break-words font-serif text-lg font-semibold text-[#744052] sm:text-2xl">
                       {guestLimitEnglish(verifiedFamily.guestLimit)}
                     </p>
 
                     {walimaInvited && (
-                      <div className="mt-5 border-t border-[#e7cdd5] pt-5">
-                        <p className="text-xs text-[#98707f] sm:text-sm">
+                      <div className="mt-2 border-t border-[#e7cdd5] pt-2 sm:mt-5 sm:pt-5">
+                        <p className="text-[10px] text-[#98707f] sm:text-sm">
                           Walima
                         </p>
 
-                        <p className="mt-1 break-words font-serif text-xl font-semibold text-[#744052] sm:text-2xl">
+                        <p className="mt-1 break-words font-serif text-lg font-semibold text-[#744052] sm:text-2xl">
                           {guestLimitEnglish(verifiedFamily.walimaLimit)}
                         </p>
                       </div>
                     )}
 
                     {/* Urdu Guest Information */}
-                    <div className="mt-5 border-t border-[#e7cdd5] pt-5">
+                    <div className="mt-2 border-t border-[#e7cdd5] pt-2 sm:mt-5 sm:pt-5">
 
                       <p
                         lang="ur"
                         dir="rtl"
-                        className="font-urdu text-sm leading-8 text-[#744052] sm:text-base"
+                        className="font-urdu text-xs leading-6 text-[#744052] sm:text-base sm:leading-8"
                       >
                         مہندی اور بارات: {guestLimitUrdu(verifiedFamily.guestLimit)}
                       </p>
@@ -1454,7 +1455,7 @@ export default function WeddingInvitation() {
                         <p
                           lang="ur"
                           dir="rtl"
-                          className="mt-2 font-urdu text-sm leading-8 text-[#744052] sm:text-base"
+                          className="mt-1 font-urdu text-xs leading-6 text-[#744052] sm:mt-2 sm:text-base sm:leading-8"
                         >
                           ولیمہ: {guestLimitUrdu(verifiedFamily.walimaLimit)}
                         </p>
@@ -1463,19 +1464,19 @@ export default function WeddingInvitation() {
                   </div>
 
                   {/* Welcome Message */}
-                  <p className="mt-6 font-serif text-xs italic text-[#98707f] sm:mt-8 sm:text-sm">
+                  <p className="mt-3 font-serif text-[10px] italic text-[#98707f] sm:mt-8 sm:text-sm">
                     We are delighted to have you celebrate with us.
                   </p>
 
                   <p
                     lang="ur"
                     dir="rtl"
-                    className="mt-2 font-urdu text-sm text-[#98707f] sm:mt-3"
+                    className="mt-1 font-urdu text-xs text-[#98707f] sm:mt-3 sm:text-sm"
                   >
                     ہمیں آپ کی آمد کی بے حد خوشی ہے
                   </p>
 
-                  <div className="mt-5 text-2xl text-[#b88a98] sm:mt-7">
+                  <div className="mt-2 text-xl text-[#b88a98] sm:mt-7 sm:text-2xl">
                     ✿ ♡ ✿
                   </div>
 
@@ -1483,13 +1484,13 @@ export default function WeddingInvitation() {
                   <button
                     type="button"
                     onClick={() => setWelcomeDismissed(true)}
-                    className="mt-6 inline-flex min-h-12 w-full max-w-xs items-center justify-center rounded-full bg-[#96566c] px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-[#744052] hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[#96566c] focus:ring-offset-2 sm:mt-8"
+                    className="mt-3 inline-flex min-h-11 w-full max-w-xs items-center justify-center rounded-full bg-[#96566c] px-5 py-2.5 text-xs font-semibold text-white shadow-lg transition duration-300 hover:bg-[#744052] focus:outline-none focus:ring-2 focus:ring-[#96566c] focus:ring-offset-2 sm:mt-8 sm:min-h-12 sm:text-sm"
                   >
                     Explore Wedding Invitation ♡
                   </button>
 
                   <p
-                    className="mt-3 font-urdu text-xs text-[#98707f] sm:text-sm"
+                    className="mt-2 font-urdu text-[10px] text-[#98707f] sm:mt-3 sm:text-sm"
                     lang="ur"
                     dir="rtl"
                   >
@@ -1499,13 +1500,14 @@ export default function WeddingInvitation() {
                 </div>
 
                 {/* Bottom Decoration */}
-                <p className="mt-5 font-serif text-xs tracking-[0.2em] text-[#744052]/80">
+                <p className="mt-2 font-serif text-[8px] tracking-[0.2em] text-[#744052]/80 sm:mt-5 sm:text-xs">
                   AND SO, FOREVER BEGINS
                 </p>
 
               </div>
             </div>
           )}
+
 
           {/* WHATSAPP BUTTON */}
 
