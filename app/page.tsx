@@ -3,7 +3,6 @@
 import WeddingSplashScreen from "@/components/WeddingSplashScreen";
 import WeddingFireworks from "@/components/WeddingFireworks";
 import { useEffect, useRef, useState } from "react";
-import type { FormEvent } from "react";
 
 /* ------------------------------------------------------------------ */
 /* DATA                                                               */
@@ -18,37 +17,6 @@ const couple = {
   dateUrdu: "۷ تا ۹ جنوری ۲۰۲۷",
   venue: "Gujranwala, Pakistan",
 };
-
-type GuestLimit = number | "With Family";
-
-type Family = {
-  id: string;
-  familyName: string;
-  guestLimit: GuestLimit;
-  guestLimiturdu?: string;
-  walimaLimit: number;
-  walimaLimiturdu?: string;
-  members: string[];
-};
-
-const families: Family[] = [
-  {
-    id: "family-001",
-    familyName: "Nasir Sahib's",
-    guestLimit: 2,
-    walimaLimit: 2,
-    members: ["Misha", "Muskan", "Yasmeen", "Taimoor", "Nasir"],
-  },
-  {
-    id: "family-002",
-    familyName: "Jamal Sahib's",
-    guestLimit: "With Family",
-    guestLimiturdu: "خاندان کے ساتھ",
-    walimaLimit: 0,
-    walimaLimiturdu: "خاندان کے ساتھ",
-    members: ["Hassan", "Zain", "Maria", "Fatima", "Jamal"],
-  },
-];
 
 const whatsappNumber = "923340470768";
 
@@ -93,23 +61,6 @@ const events = [
     symbol: "♡",
     image: "/barat.jpg",
   },
-  {
-    title: "Walima",
-    titleUrdu: "ولیمہ",
-    date: "2027-01-09",
-    start: "2027-01-09T13:00:00+05:00",
-    end: "2027-01-09T16:00:00+05:00",
-    time: "01:00 PM – 04:00 PM",
-    timeUrdu: "دوپہر ۱ بجے تا شام ۴ بجے",
-    venue: "M.B Palace, Hafiz Abad Road, Near Ghory Shah Chowk, Gujranwala",
-    venueUrdu: "ایم بی پیلس، حافظ آباد روڈ، نزد گھوڑے شاہ چوک، گوجرانوالہ",
-    dress: "Semi-Formal",
-    dressUrdu: "نیم رسمی لباس",
-    description: "Join us for a joyful celebration of our new beginning.",
-    descriptionUrdu: "ہماری نئی زندگی کی خوشیوں میں ہمارے ساتھ شریک ہوں۔",
-    symbol: "❀",
-    image: "/waleema.jpg",
-  },
 ];
 
 type EventItem = (typeof events)[number];
@@ -134,16 +85,6 @@ const venueCards = [
     mapQuery: "32.166796,74.1713837",
     accent: "Nikah & Baraat",
     number: "02",
-  },
-  {
-    eventTitle: "Walima",
-    venueName: "M.B Palace Marriage Hall",
-    venueUrdu: "ایم بی پیلس میرج ہال",
-    address: "Hafiz Abad Road, Gujranwala",
-    addressUrdu: "حافظ آباد روڈ، گوجرانوالہ",
-    mapQuery: "32.1553689,74.1630388",
-    accent: "Wedding Reception",
-    number: "03",
   },
 ];
 
@@ -349,22 +290,6 @@ function downloadCalendar(event: EventItem) {
 }
 
 /* ------------------------------------------------------------------ */
-/* GUEST LIMIT HELPERS                                                */
-/* ------------------------------------------------------------------ */
-
-function guestLimitEnglish(limit: GuestLimit) {
-  if (limit === "With Family") return "With Family";
-
-  return `Up to ${limit} ${limit === 1 ? "guest" : "guests"}`;
-}
-
-function guestLimitUrdu(limit: GuestLimit) {
-  if (limit === "With Family") return "خاندان کے ساتھ";
-
-  return `زیادہ سے زیادہ ${limit} مہمان`;
-}
-
-/* ------------------------------------------------------------------ */
 /* MAIN PAGE                                                          */
 /* ------------------------------------------------------------------ */
 
@@ -379,57 +304,8 @@ export default function WeddingInvitation() {
   const [invitationOpened, setInvitationOpened] = useState(false);
   const [showFx, setShowFx] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
-  const [enteredName, setEnteredName] = useState("");
-  const [verifiedFamily, setVerifiedFamily] = useState<Family | null>(null);
-  const [nameError, setNameError] = useState("");
-  const [welcomeDismissed, setWelcomeDismissed] = useState(false);
-  const [welcomeLeaving, setWelcomeLeaving] = useState(false);
 
   const musicRef = useRef<HTMLAudioElement>(null);
-
-  /* WALIMA ACCESS */
-
-  const walimaInvited = (verifiedFamily?.walimaLimit ?? 0) > 0;
-
-  const visibleEvents = events.filter(
-    (event) => event.title !== "Walima" || walimaInvited
-  );
-
-  const visibleVenueCards = venueCards.filter(
-    (venue) => venue.eventTitle !== "Walima" || walimaInvited
-  );
-
-  const limitFor = (title: string): GuestLimit =>
-    title === "Walima"
-      ? verifiedFamily?.walimaLimit ?? 0
-      : verifiedFamily?.guestLimit ?? 0;
-
-  /* GUEST VERIFICATION */
-
-  function verifyGuestName(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-
-    const normalize = (value: string) =>
-      value.trim().replace(/\s+/g, " ").toLocaleLowerCase();
-
-    const target = normalize(enteredName);
-
-    const matched = families.find((family) =>
-      family.members.some((member) => normalize(member) === target)
-    );
-
-    if (!matched) {
-      setNameError(
-        "This name is not on the invitation list. Please check the spelling or contact the hosts."
-      );
-      return;
-    }
-
-    setVerifiedFamily(matched);
-    setWelcomeDismissed(false);
-    setWelcomeLeaving(false);
-    setNameError("");
-  }
 
   /* COUNTDOWN */
 
@@ -473,35 +349,7 @@ export default function WeddingInvitation() {
     }
   }
 
-  /* WELCOME SCREEN */
-
-  const ready = Boolean(verifiedFamily) && invitationOpened;
-  const welcomeVisible = ready && !welcomeDismissed;
-
-  // Welcome screen ke dauran page scroll lock
-  useEffect(() => {
-    if (!welcomeVisible) return;
-
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.scrollTo(0, 0);
-
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [welcomeVisible]);
-
-  function dismissWelcome() {
-    if (welcomeLeaving) return;
-
-    setWelcomeLeaving(true);
-
-    window.setTimeout(() => {
-      setWelcomeDismissed(true);
-      setWelcomeLeaving(false);
-      window.scrollTo({ top: 0 });
-    }, 600);
-  }
+  const ready = invitationOpened;
 
   return (
     <main className="min-h-screen w-full overflow-x-clip bg-[#fff8f7] text-[#633d4c] selection:bg-[#efd0d7] selection:text-[#633d4c]">
@@ -575,98 +423,10 @@ export default function WeddingInvitation() {
       `}</style>
 
       {/* ---------------------------------------------------------- */}
-      {/* GUEST VERIFICATION                                         */}
-      {/* ---------------------------------------------------------- */}
-
-      {!verifiedFamily && (
-        <div
-          className="fixed inset-0 z-[100] flex min-h-screen items-center justify-center overflow-y-auto bg-cover bg-center px-4 py-10"
-          style={{
-            backgroundImage: `linear-gradient(rgba(42,18,29,.82), rgba(76,35,50,.88)), url('${photos.hero}')`,
-          }}
-        >
-          <div className="w-full max-w-md rounded-[2rem] border border-[#e8cbd1]/80 bg-[#fffafa]/95 p-6 text-center shadow-2xl backdrop-blur sm:p-9">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#b46c82]">
-              A Private Wedding Invitation
-            </p>
-
-            <p lang="ur" dir="rtl" className="mt-2 font-urdu text-sm text-[#b46c82]">
-              ایک خصوصی دعوت نامہ
-            </p>
-
-            <div className="my-5 flex items-center justify-center gap-3 text-[#c98d9c]">
-              <span className="h-px w-10 bg-[#dcb6be]" />
-              ✿
-              <span className="h-px w-10 bg-[#dcb6be]" />
-            </div>
-
-            <h1 className="font-serif text-3xl font-normal text-[#633d4c] sm:text-4xl">
-              {couple.bride} & {couple.groom}
-            </h1>
-
-            <p lang="ur" dir="rtl" className="mt-3 font-urdu text-xl text-[#633d4c]">
-              {couple.brideUrdu} و {couple.groomUrdu}
-            </p>
-
-            <p className="mt-5 text-sm leading-7 text-[#856e76]">
-              Please enter your name exactly as it appears on the family invitation to continue.
-            </p>
-
-            <p lang="ur" dir="rtl" className="mt-2 font-urdu text-sm leading-8 text-[#856e76]">
-              دعوت نامہ کھولنے کے لیے اپنا نام درج کریں۔
-            </p>
-
-            <form onSubmit={verifyGuestName} className="mt-7 text-left">
-              <label
-                htmlFor="invite-guest-name"
-                className="mb-2 block text-sm font-semibold text-[#8f6574]"
-              >
-                Your Name / آپ کا نام
-              </label>
-
-              <input
-                id="invite-guest-name"
-                value={enteredName}
-                onChange={(e) => {
-                  setEnteredName(e.target.value);
-                  setNameError("");
-                }}
-                required
-                maxLength={100}
-                autoComplete="name"
-                placeholder="Enter your invited name"
-                className="w-full rounded-xl border border-[#ecd4da] bg-white px-4 py-3.5 text-sm text-[#633d4c] outline-none placeholder:text-[#bba5ac] focus:border-[#b46c82] focus:ring-2 focus:ring-[#f5e0e5]"
-              />
-
-              {nameError && (
-                <p
-                  role="alert"
-                  className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm leading-6 text-red-700"
-                >
-                  {nameError}
-                </p>
-              )}
-
-              <button
-                type="submit"
-                className="mt-5 w-full rounded-full bg-[#96566c] px-5 py-4 text-sm font-semibold text-white shadow-md transition hover:bg-[#744052]"
-              >
-                Open My Invitation ♡
-              </button>
-            </form>
-
-            <p className="mt-5 text-xs leading-6 text-[#987f87]">
-              If your name is missing, please contact the hosts.
-            </p>
-          </div>
-        </div>
-      )}
-
-      {/* ---------------------------------------------------------- */}
       {/* SPLASH SCREEN                                              */}
       {/* ---------------------------------------------------------- */}
 
-      {verifiedFamily && !invitationOpened && (
+      {!invitationOpened && (
         <WeddingSplashScreen
           bride={couple.bride}
           groom={couple.groom}
@@ -704,114 +464,8 @@ export default function WeddingInvitation() {
       {/* MAIN WEBSITE                                                */}
       {/* ---------------------------------------------------------- */}
 
-      {ready && verifiedFamily && (
+      {ready && (
         <>
-          {/* WELCOME SCREEN */}
-
-          {welcomeVisible && (
-            <div
-              role="dialog"
-              aria-modal="true"
-              aria-label="Welcome"
-              className={`fixed inset-0 z-[100] bg-[#f8e9ed] transition-opacity duration-500 ${
-                welcomeLeaving ? "pointer-events-none opacity-0" : "opacity-100"
-              }`}
-            >
-              {/* Background (scroll nahi hoga) */}
-              <div
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: "url('/wedding-welcome-bg.jpg')" }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#f8e9ed]/85 via-[#f8e9ed]/75 to-[#e8c5d0]/90" />
-              <div className="absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[#e9c5d0]/40 blur-3xl" />
-              <div className="absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-[#d9aeba]/40 blur-3xl" />
-
-              {/* Scrollable content */}
-              <div className="relative z-10 h-full overflow-y-auto overscroll-contain">
-                <div className="flex min-h-full flex-col items-center justify-center px-3 py-8 text-center sm:px-6">
-                  <div className="w-full max-w-lg overflow-hidden rounded-[24px] border border-white/70 bg-white/65 px-4 py-6 shadow-[0_15px_60px_rgba(116,64,82,0.15)] backdrop-blur-md sm:rounded-[36px] sm:px-10 sm:py-8">
-                    <p className="mb-2 font-serif text-[9px] uppercase tracking-[0.3em] text-[#98707e] sm:mb-4 sm:text-sm sm:tracking-[0.4em]">
-                      Wedding Invitation
-                    </p>
-
-                    <div className="mx-auto mb-3 h-px w-14 bg-[#b88a98] sm:mb-5 sm:w-20" />
-
-                    <h1 className="font-serif text-4xl font-medium tracking-wide text-[#744052] sm:text-6xl">
-                      Welcome
-                    </h1>
-
-                    <p className="mt-2 break-words font-serif text-lg text-[#98707f] sm:mt-4 sm:text-2xl">
-                      {enteredName}
-                    </p>
-
-                    <h2 className="mt-1 break-words font-serif text-xl font-semibold text-[#744052] sm:mt-2 sm:text-3xl">
-                      {verifiedFamily.familyName} Family
-                    </h2>
-
-                    <div className="mx-auto my-4 h-px w-24 bg-[#cba5b0] sm:my-7 sm:w-32" />
-
-                    <div className="w-full rounded-xl border border-[#d9b8c1]/80 bg-white/70 px-3 py-4 sm:rounded-2xl sm:px-6 sm:py-6">
-                      <p className="mb-3 font-serif text-sm text-[#744052] sm:mb-5 sm:text-lg">
-                        Your Invitation Details
-                      </p>
-
-                      <p className="text-[11px] text-[#98707f] sm:text-sm">Mehndi & Baraat</p>
-                      <p className="mt-1 break-words font-serif text-lg font-semibold text-[#744052] sm:text-2xl">
-                        {guestLimitEnglish(verifiedFamily.guestLimit)}
-                      </p>
-
-                      {walimaInvited && (
-                        <div className="mt-3 border-t border-[#e7cdd5] pt-3 sm:mt-5 sm:pt-5">
-                          <p className="text-[11px] text-[#98707f] sm:text-sm">Walima</p>
-                          <p className="mt-1 break-words font-serif text-lg font-semibold text-[#744052] sm:text-2xl">
-                            {guestLimitEnglish(verifiedFamily.walimaLimit)}
-                          </p>
-                        </div>
-                      )}
-
-                      <div className="mt-3 border-t border-[#e7cdd5] pt-3 sm:mt-5 sm:pt-5">
-                        <p lang="ur" dir="rtl" className="font-urdu text-sm text-[#744052] sm:text-base">
-                          مہندی اور بارات: {guestLimitUrdu(verifiedFamily.guestLimit)}
-                        </p>
-                        {walimaInvited && (
-                          <p lang="ur" dir="rtl" className="mt-1 font-urdu text-sm text-[#744052] sm:mt-2 sm:text-base">
-                            ولیمہ: {guestLimitUrdu(verifiedFamily.walimaLimit)}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-
-                    <p className="mt-5 font-serif text-xs italic text-[#98707f] sm:mt-8 sm:text-sm">
-                      We are delighted to have you celebrate with us.
-                    </p>
-                    <p lang="ur" dir="rtl" className="mt-1 font-urdu text-sm text-[#98707f] sm:mt-3">
-                      ہمیں آپ کی آمد کی بے حد خوشی ہے
-                    </p>
-
-                    <div className="mt-4 text-xl text-[#b88a98] sm:mt-7 sm:text-2xl">✿ ♡ ✿</div>
-
-                    <button
-                      type="button"
-                      onClick={dismissWelcome}
-                      autoFocus
-                      className="mt-4 inline-flex min-h-12 w-full max-w-xs items-center justify-center rounded-full bg-[#96566c] px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition duration-300 hover:bg-[#744052] focus:outline-none focus:ring-2 focus:ring-[#96566c] focus:ring-offset-2 sm:mt-8"
-                    >
-                      Explore Wedding Invitation ♡
-                    </button>
-
-                    <p lang="ur" dir="rtl" className="mt-2 font-urdu text-xs text-[#98707f] sm:mt-3 sm:text-sm">
-                      دعوت نامہ دیکھنے کے لیے یہاں کلک کریں
-                    </p>
-                  </div>
-
-                  <p className="mt-4 font-serif text-[9px] tracking-[0.2em] text-[#744052]/80 sm:mt-5 sm:text-xs">
-                    AND SO, FOREVER BEGINS
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
-
           {/* WHATSAPP BUTTON */}
 
           <a
@@ -1063,12 +717,12 @@ export default function WeddingInvitation() {
               eyebrowUrdu="تقریبات میں شرکت فرمائیں"
               title="Our Wedding Events"
               titleUrdu="ہماری شادی کی تقریبات"
-              description={`${visibleEvents.length} special celebrations, each with its own magic. Save your favorite moments to your calendar.`}
-              descriptionUrdu={`${visibleEvents.length} خوبصورت تقریبات، ہر تقریب اپنی جگہ خاص۔ تاریخیں اپنے کیلنڈر میں محفوظ کر لیں۔`}
+              description={`${events.length} special celebrations, each with its own magic. Save your favorite moments to your calendar.`}
+              descriptionUrdu={`${events.length} خوبصورت تقریبات، ہر تقریب اپنی جگہ خاص۔ تاریخیں اپنے کیلنڈر میں محفوظ کر لیں۔`}
             />
 
-            <div className={`mx-auto grid w-full gap-6 ${visibleEvents.length >= 3 ? "max-w-6xl md:grid-cols-2 lg:grid-cols-3" : "max-w-4xl md:grid-cols-2"}`}>
-              {visibleEvents.map((event) => (
+            <div className={`mx-auto grid w-full gap-6 ${events.length >= 3 ? "max-w-6xl md:grid-cols-2 lg:grid-cols-3" : "max-w-4xl md:grid-cols-2"}`}>
+              {events.map((event) => (
                 <article
                   key={event.title}
                   className="group flex min-w-0 flex-col overflow-hidden rounded-t-[7rem] rounded-b-3xl border border-[#efd9de] bg-white shadow-[0_12px_40px_rgba(113,63,79,.08)]"
@@ -1141,15 +795,6 @@ export default function WeddingInvitation() {
                         </div>
                       </div>
 
-                      <div className="flex min-w-0 items-start gap-3">
-                        <span className="shrink-0 text-lg text-[#b46c82]">❖</span>
-                        <div className="min-w-0">
-                          <Bi
-                            en={guestLimitEnglish(limitFor(event.title))}
-                            ur={guestLimitUrdu(limitFor(event.title))}
-                          />
-                        </div>
-                      </div>
                     </div>
 
                     <div className="mt-auto flex flex-col gap-3 pt-6">
@@ -1259,8 +904,8 @@ export default function WeddingInvitation() {
               descriptionUrdu="ہر تقریب کا مقام آسانی سے معلوم کریں۔ راستہ دیکھنے کے لیے نقشہ کھولیں۔"
             />
 
-            <div className={`mx-auto grid w-full gap-6 ${visibleVenueCards.length >= 3 ? "max-w-6xl md:grid-cols-2 lg:grid-cols-3" : "max-w-4xl md:grid-cols-2"}`}>
-              {visibleVenueCards.map((venue) => {
+            <div className={`mx-auto grid w-full gap-6 ${venueCards.length >= 3 ? "max-w-6xl md:grid-cols-2 lg:grid-cols-3" : "max-w-4xl md:grid-cols-2"}`}>
+              {venueCards.map((venue) => {
                 const event = events.find((item) => item.title === venue.eventTitle);
 
                 return (
@@ -1329,12 +974,6 @@ export default function WeddingInvitation() {
                             <Bi en={event.dress} ur={event.dressUrdu} />
                           </div>
 
-                          <div className="mt-3 text-sm text-[#725761]">
-                            <Bi
-                              en={guestLimitEnglish(limitFor(event.title))}
-                              ur={guestLimitUrdu(limitFor(event.title))}
-                            />
-                          </div>
                         </div>
                       )}
 
